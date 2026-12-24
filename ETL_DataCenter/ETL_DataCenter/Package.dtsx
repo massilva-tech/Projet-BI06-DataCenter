@@ -1,0 +1,2102 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/22/2026 5:23:46 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MASSILVAKD"
+  DTS:CreatorName="MASSILVAKD\kadim"
+  DTS:DTSID="{8B8ACA14-E69E-4812-A4CB-B0827BBBE4C5}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="Package"
+  DTS:PackageType="5"
+  DTS:VersionBuild="21"
+  DTS:VersionGUID="{7DE2796E-3ACA-4A80-B8EA-6E2D138B3D42}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Charger_Entrepot"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{966D5B49-6FED-4322-B195-F7A045752DD1}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Charger_Entrepot"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{1EA1CA52-E188-49C4-BD44-1AEDAFF4322C}"
+          SQLTask:SqlStatementSource="EXEC etl.Charger_DW;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DFT_Nettoyage"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{1147DF16-FBDE-4E9E-82FC-A4A7C39E538F}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT_Nettoyage"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT_Nettoyage\Destination OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Destination OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[stg].[Refroidissement_Propre]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Nettoyage\Destination OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{1EA1CA52-E188-49C4-BD44-1AEDAFF4322C}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.DataCenter_Staging]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Nettoyage\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Nettoyage\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Technicien]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Technicien"
+                      externalMetadataColumnId="Package\DFT_Nettoyage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Technicien]"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Technicien]" />
+                    <inputColumn
+                      refId="Package\DFT_Nettoyage\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[P_Ref_Controle]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="P_Ref_Controle"
+                      externalMetadataColumnId="Package\DFT_Nettoyage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Ref_Controle]"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[P_Ref_Controle]" />
+                    <inputColumn
+                      refId="Package\DFT_Nettoyage\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[P_Code_Salle]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="7"
+                      cachedName="P_Code_Salle"
+                      externalMetadataColumnId="Package\DFT_Nettoyage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Code_Salle]"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[P_Code_Salle]" />
+                    <inputColumn
+                      refId="Package\DFT_Nettoyage\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[P_Date_Controle]"
+                      cachedDataType="dbDate"
+                      cachedName="P_Date_Controle"
+                      externalMetadataColumnId="Package\DFT_Nettoyage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Date_Controle]"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[P_Date_Controle]" />
+                    <inputColumn
+                      refId="Package\DFT_Nettoyage\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[P_Humidite]"
+                      cachedDataType="numeric"
+                      cachedName="P_Humidite"
+                      cachedPrecision="5"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\DFT_Nettoyage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Humidite_Pct]"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[P_Humidite]" />
+                    <inputColumn
+                      refId="Package\DFT_Nettoyage\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[P_Energie]"
+                      cachedDataType="numeric"
+                      cachedName="P_Energie"
+                      cachedPrecision="10"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\DFT_Nettoyage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Energie_Froid_kWh]"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[P_Energie]" />
+                    <inputColumn
+                      refId="Package\DFT_Nettoyage\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[P_Statut]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="P_Statut"
+                      externalMetadataColumnId="Package\DFT_Nettoyage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Statut_Controle]"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[P_Statut]" />
+                    <inputColumn
+                      refId="Package\DFT_Nettoyage\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[P_Temperature]"
+                      cachedDataType="numeric"
+                      cachedName="P_Temperature"
+                      cachedPrecision="5"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\DFT_Nettoyage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Temperature_Ambiante_C]"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[P_Temperature]" />
+                    <inputColumn
+                      refId="Package\DFT_Nettoyage\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[P_Signalement]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="P_Signalement"
+                      externalMetadataColumnId="Package\DFT_Nettoyage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Signalement]"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[P_Signalement]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Nettoyage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Ref_Controle]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="Ref_Controle" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Nettoyage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Code_Salle]"
+                      codePage="1252"
+                      dataType="str"
+                      length="7"
+                      name="Code_Salle" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Nettoyage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Date_Controle]"
+                      dataType="dbDate"
+                      name="Date_Controle" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Nettoyage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Technicien]"
+                      dataType="wstr"
+                      length="100"
+                      name="Technicien" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Nettoyage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Temperature_Ambiante_C]"
+                      dataType="numeric"
+                      name="Temperature_Ambiante_C"
+                      precision="5"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Nettoyage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Humidite_Pct]"
+                      dataType="numeric"
+                      name="Humidite_Pct"
+                      precision="5"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Nettoyage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Energie_Froid_kWh]"
+                      dataType="numeric"
+                      name="Energie_Froid_kWh"
+                      precision="10"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Nettoyage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Statut_Controle]"
+                      dataType="wstr"
+                      length="50"
+                      name="Statut_Controle" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Nettoyage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Signalement]"
+                      dataType="wstr"
+                      length="200"
+                      name="Signalement" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Nettoyage\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\DFT_Nettoyage\Destination OLE DB.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Nettoyage\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Nettoyage\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Nettoyage\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Nettoyage\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Nettoyage\Destination OLE DB 1"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Destination OLE DB 1"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[etl].[Quarantaine]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Nettoyage\Destination OLE DB 1.Connections[OleDbConnection]"
+                  connectionManagerID="{1EA1CA52-E188-49C4-BD44-1AEDAFF4322C}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.DataCenter_Staging]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Nettoyage\Destination OLE DB 1.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Nettoyage\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].Columns[Ref_Controle]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Ref_Controle"
+                      externalMetadataColumnId="Package\DFT_Nettoyage\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Ref_Controle]"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Ref_Controle]" />
+                    <inputColumn
+                      refId="Package\DFT_Nettoyage\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].Columns[Code_Salle]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Code_Salle"
+                      externalMetadataColumnId="Package\DFT_Nettoyage\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Code_Salle]"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Code_Salle]" />
+                    <inputColumn
+                      refId="Package\DFT_Nettoyage\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].Columns[Date_Controle]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Date_Controle"
+                      externalMetadataColumnId="Package\DFT_Nettoyage\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Date_Controle]"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Date_Controle]" />
+                    <inputColumn
+                      refId="Package\DFT_Nettoyage\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].Columns[Technicien]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Technicien"
+                      externalMetadataColumnId="Package\DFT_Nettoyage\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Technicien]"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Technicien]" />
+                    <inputColumn
+                      refId="Package\DFT_Nettoyage\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].Columns[Temperature_Ambiante_C]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Temperature_Ambiante_C"
+                      externalMetadataColumnId="Package\DFT_Nettoyage\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Temperature_Ambiante_C]"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Temperature_Ambiante_C]" />
+                    <inputColumn
+                      refId="Package\DFT_Nettoyage\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].Columns[Humidite_Pct]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Humidite_Pct"
+                      externalMetadataColumnId="Package\DFT_Nettoyage\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Humidite_Pct]"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Humidite_Pct]" />
+                    <inputColumn
+                      refId="Package\DFT_Nettoyage\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].Columns[Energie_Froid_kWh]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Energie_Froid_kWh"
+                      externalMetadataColumnId="Package\DFT_Nettoyage\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Energie_Froid_kWh]"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Energie_Froid_kWh]" />
+                    <inputColumn
+                      refId="Package\DFT_Nettoyage\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].Columns[Statut_Controle]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Statut_Controle"
+                      externalMetadataColumnId="Package\DFT_Nettoyage\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Statut_Controle]"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Statut_Controle]" />
+                    <inputColumn
+                      refId="Package\DFT_Nettoyage\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].Columns[Motif]"
+                      cachedDataType="wstr"
+                      cachedLength="24"
+                      cachedName="Motif"
+                      externalMetadataColumnId="Package\DFT_Nettoyage\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Motif]"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Motif]" />
+                    <inputColumn
+                      refId="Package\DFT_Nettoyage\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].Columns[ExecutionID]"
+                      cachedDataType="i4"
+                      cachedName="ExecutionID"
+                      externalMetadataColumnId="Package\DFT_Nettoyage\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[ExecutionID]"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[ExecutionID]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Nettoyage\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[QuarantaineID]"
+                      dataType="i4"
+                      name="QuarantaineID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Nettoyage\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[ExecutionID]"
+                      dataType="i4"
+                      name="ExecutionID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Nettoyage\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Ref_Controle]"
+                      dataType="wstr"
+                      length="50"
+                      name="Ref_Controle" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Nettoyage\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Code_Salle]"
+                      dataType="wstr"
+                      length="50"
+                      name="Code_Salle" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Nettoyage\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Date_Controle]"
+                      dataType="wstr"
+                      length="50"
+                      name="Date_Controle" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Nettoyage\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Technicien]"
+                      dataType="wstr"
+                      length="100"
+                      name="Technicien" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Nettoyage\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Temperature_Ambiante_C]"
+                      dataType="wstr"
+                      length="50"
+                      name="Temperature_Ambiante_C" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Nettoyage\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Humidite_Pct]"
+                      dataType="wstr"
+                      length="50"
+                      name="Humidite_Pct" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Nettoyage\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Energie_Froid_kWh]"
+                      dataType="wstr"
+                      length="50"
+                      name="Energie_Froid_kWh" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Nettoyage\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Statut_Controle]"
+                      dataType="wstr"
+                      length="50"
+                      name="Statut_Controle" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Nettoyage\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Motif]"
+                      dataType="wstr"
+                      length="200"
+                      name="Motif" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Nettoyage\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Date_Mise_Quarantaine]"
+                      dataType="dbTimeStamp2"
+                      name="Date_Mise_Quarantaine" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Nettoyage\Destination OLE DB 1.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\DFT_Nettoyage\Destination OLE DB 1.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Nettoyage\Destination OLE DB 1.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Nettoyage\Destination OLE DB 1.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Nettoyage\Destination OLE DB 1.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Nettoyage\Destination OLE DB 1.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Nettoyage\Fractionnement conditionnel"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Fractionnement conditionnel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Achemine des lignes de données vers différentes sorties, selon le contexte des données. Utilisez des conditions (expressions SSIS) pour spécifier les lignes qui seront acheminées. Par exemple, séparez les enregistrements qui doivent être nettoyés de ceux qui sont prêts à être chargés ou acheminez uniquement un sous-ensemble d'enregistrements."
+              name="Fractionnement conditionnel"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT_Nettoyage\Fractionnement conditionnel.Inputs[Entrée de fractionnement conditionnel]"
+                  description="Entrée vers la transformation de fractionnement conditionnel"
+                  name="Entrée de fractionnement conditionnel">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Nettoyage\Fractionnement conditionnel.Inputs[Entrée de fractionnement conditionnel].Columns[Decision]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="11"
+                      cachedName="Decision"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Decision]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Nettoyage\Fractionnement conditionnel.Outputs[Valide]"
+                  description="Sortie 1 de la transformation de fractionnement conditionnel"
+                  errorOrTruncationOperation="Calcul"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Valide"
+                  synchronousInputId="Package\DFT_Nettoyage\Fractionnement conditionnel.Inputs[Entrée de fractionnement conditionnel]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Spécifie l'expression. Cette version d'expression utilise les identificateurs de traçabilité à la place des noms de colonnes."
+                      name="Expression">#{Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Decision]} == "VALIDE"</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Spécifie la version claire de l'expression. Cette version d'expression utilise les noms de colonnes."
+                      expressionType="Notify"
+                      name="FriendlyExpression">Decision == "VALIDE"</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Spécifie la position de la condition dans la liste des conditions que la transformation évalue. L'ordre d'évaluation se fait par ordre croissant de valeur."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Nettoyage\Fractionnement conditionnel.Outputs[Quarantaine]"
+                  description="Sortie 2 de la transformation de fractionnement conditionnel"
+                  errorOrTruncationOperation="Calcul"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Quarantaine"
+                  synchronousInputId="Package\DFT_Nettoyage\Fractionnement conditionnel.Inputs[Entrée de fractionnement conditionnel]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Spécifie l'expression. Cette version d'expression utilise les identificateurs de traçabilité à la place des noms de colonnes."
+                      name="Expression">#{Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Decision]} == "QUARANTAINE"</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Spécifie la version claire de l'expression. Cette version d'expression utilise les noms de colonnes."
+                      expressionType="Notify"
+                      name="FriendlyExpression">Decision == "QUARANTAINE"</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Spécifie la position de la condition dans la liste des conditions que la transformation évalue. L'ordre d'évaluation se fait par ordre croissant de valeur."
+                      name="EvaluationOrder">1</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Nettoyage\Fractionnement conditionnel.Outputs[Doublon]"
+                  description="Sortie par défaut de la transformation de fractionnement conditionnel"
+                  exclusionGroup="1"
+                  name="Doublon"
+                  synchronousInputId="Package\DFT_Nettoyage\Fractionnement conditionnel.Inputs[Entrée de fractionnement conditionnel]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Nettoyage\Fractionnement conditionnel.Outputs[Sortie d'erreur de fractionnement conditionnel]"
+                  description="Sortie d'erreur de la transformation de fractionnement conditionnel"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de fractionnement conditionnel"
+                  synchronousInputId="Package\DFT_Nettoyage\Fractionnement conditionnel.Inputs[Entrée de fractionnement conditionnel]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Nettoyage\Fractionnement conditionnel.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Nettoyage\Fractionnement conditionnel.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Nettoyage\Fractionnement conditionnel.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Nettoyage\Fractionnement conditionnel.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Nettoyage\Source OLE DB"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Source OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;7"
+              description="Source OLE DB"
+              name="Source OLE DB"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT * FROM stg.V_Refroidissement_Controle;</property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Mappages entre les paramètres de la commande SQL et les variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Nettoyage\Source OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{1EA1CA52-E188-49C4-BD44-1AEDAFF4322C}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.DataCenter_Staging]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB]"
+                  name="Sortie de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Ref_Controle]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Ref_Controle]"
+                      length="50"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Ref_Controle]"
+                      name="Ref_Controle"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Code_Salle]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Code_Salle]"
+                      length="50"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Code_Salle]"
+                      name="Code_Salle"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Date_Controle]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Date_Controle]"
+                      length="50"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Date_Controle]"
+                      name="Date_Controle"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Technicien]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Technicien]"
+                      length="100"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Technicien]"
+                      name="Technicien"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Temperature_Ambiante_C]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Temperature_Ambiante_C]"
+                      length="50"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Temperature_Ambiante_C]"
+                      name="Temperature_Ambiante_C"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Humidite_Pct]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Humidite_Pct]"
+                      length="50"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Humidite_Pct]"
+                      name="Humidite_Pct"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Energie_Froid_kWh]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Energie_Froid_kWh]"
+                      length="50"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Energie_Froid_kWh]"
+                      name="Energie_Froid_kWh"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Statut_Controle]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Statut_Controle]"
+                      length="50"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Statut_Controle]"
+                      name="Statut_Controle"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Decision]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Decision]"
+                      length="11"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Decision]"
+                      name="Decision"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Motif]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Motif]"
+                      length="24"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Motif]"
+                      name="Motif"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[P_Ref_Controle]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[P_Ref_Controle]"
+                      length="10"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[P_Ref_Controle]"
+                      name="P_Ref_Controle"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[P_Code_Salle]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[P_Code_Salle]"
+                      length="7"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[P_Code_Salle]"
+                      name="P_Code_Salle"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[P_Date_Controle]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[P_Date_Controle]"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[P_Date_Controle]"
+                      name="P_Date_Controle"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[P_Temperature]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[P_Temperature]"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[P_Temperature]"
+                      name="P_Temperature"
+                      precision="5"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[P_Humidite]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[P_Humidite]"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[P_Humidite]"
+                      name="P_Humidite"
+                      precision="5"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[P_Energie]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[P_Energie]"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[P_Energie]"
+                      name="P_Energie"
+                      precision="10"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[P_Statut]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[P_Statut]"
+                      length="50"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[P_Statut]"
+                      name="P_Statut"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[P_Signalement]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[P_Signalement]"
+                      length="200"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[P_Signalement]"
+                      name="P_Signalement"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[ExecutionID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[ExecutionID]"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[ExecutionID]"
+                      name="ExecutionID"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Ref_Controle]"
+                      dataType="wstr"
+                      length="50"
+                      name="Ref_Controle" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Code_Salle]"
+                      dataType="wstr"
+                      length="50"
+                      name="Code_Salle" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Date_Controle]"
+                      dataType="wstr"
+                      length="50"
+                      name="Date_Controle" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Technicien]"
+                      dataType="wstr"
+                      length="100"
+                      name="Technicien" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Temperature_Ambiante_C]"
+                      dataType="wstr"
+                      length="50"
+                      name="Temperature_Ambiante_C" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Humidite_Pct]"
+                      dataType="wstr"
+                      length="50"
+                      name="Humidite_Pct" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Energie_Froid_kWh]"
+                      dataType="wstr"
+                      length="50"
+                      name="Energie_Froid_kWh" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Statut_Controle]"
+                      dataType="wstr"
+                      length="50"
+                      name="Statut_Controle" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Decision]"
+                      codePage="1252"
+                      dataType="str"
+                      length="11"
+                      name="Decision" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Motif]"
+                      dataType="wstr"
+                      length="24"
+                      name="Motif" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[P_Ref_Controle]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="P_Ref_Controle" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[P_Code_Salle]"
+                      codePage="1252"
+                      dataType="str"
+                      length="7"
+                      name="P_Code_Salle" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[P_Date_Controle]"
+                      dataType="dbDate"
+                      name="P_Date_Controle" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[P_Temperature]"
+                      dataType="numeric"
+                      name="P_Temperature"
+                      precision="5"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[P_Humidite]"
+                      dataType="numeric"
+                      name="P_Humidite"
+                      precision="5"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[P_Energie]"
+                      dataType="numeric"
+                      name="P_Energie"
+                      precision="10"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[P_Statut]"
+                      dataType="wstr"
+                      length="50"
+                      name="P_Statut" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[P_Signalement]"
+                      dataType="wstr"
+                      length="200"
+                      name="P_Signalement" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[ExecutionID]"
+                      dataType="i4"
+                      name="ExecutionID" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Decision]"
+                      codePage="1252"
+                      dataType="str"
+                      length="11"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Decision]"
+                      name="Decision" />
+                    <outputColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Motif]"
+                      dataType="wstr"
+                      length="24"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Motif]"
+                      name="Motif" />
+                    <outputColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Ref_Controle]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Ref_Controle]"
+                      name="Ref_Controle" />
+                    <outputColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Code_Salle]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Code_Salle]"
+                      name="Code_Salle" />
+                    <outputColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Date_Controle]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Date_Controle]"
+                      name="Date_Controle" />
+                    <outputColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Technicien]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Technicien]"
+                      name="Technicien" />
+                    <outputColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Temperature_Ambiante_C]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Temperature_Ambiante_C]"
+                      name="Temperature_Ambiante_C" />
+                    <outputColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Humidite_Pct]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Humidite_Pct]"
+                      name="Humidite_Pct" />
+                    <outputColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Energie_Froid_kWh]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Energie_Froid_kWh]"
+                      name="Energie_Froid_kWh" />
+                    <outputColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Statut_Controle]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Statut_Controle]"
+                      name="Statut_Controle" />
+                    <outputColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[P_Ref_Controle]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[P_Ref_Controle]"
+                      name="P_Ref_Controle" />
+                    <outputColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[P_Code_Salle]"
+                      codePage="1252"
+                      dataType="str"
+                      length="7"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[P_Code_Salle]"
+                      name="P_Code_Salle" />
+                    <outputColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[P_Date_Controle]"
+                      dataType="dbDate"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[P_Date_Controle]"
+                      name="P_Date_Controle" />
+                    <outputColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[P_Temperature]"
+                      dataType="numeric"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[P_Temperature]"
+                      name="P_Temperature"
+                      precision="5"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[P_Humidite]"
+                      dataType="numeric"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[P_Humidite]"
+                      name="P_Humidite"
+                      precision="5"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[P_Energie]"
+                      dataType="numeric"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[P_Energie]"
+                      name="P_Energie"
+                      precision="10"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[P_Statut]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[P_Statut]"
+                      name="P_Statut" />
+                    <outputColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[P_Signalement]"
+                      dataType="wstr"
+                      length="200"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[P_Signalement]"
+                      name="P_Signalement" />
+                    <outputColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ExecutionID]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ExecutionID]"
+                      name="ExecutionID" />
+                    <outputColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT_Nettoyage.Paths[Quarantaine]"
+              endId="Package\DFT_Nettoyage\Destination OLE DB 1.Inputs[Entrée de destination OLE DB]"
+              name="Quarantaine"
+              startId="Package\DFT_Nettoyage\Fractionnement conditionnel.Outputs[Quarantaine]" />
+            <path
+              refId="Package\DFT_Nettoyage.Paths[Sortie de source OLE DB]"
+              endId="Package\DFT_Nettoyage\Fractionnement conditionnel.Inputs[Entrée de fractionnement conditionnel]"
+              name="Sortie de source OLE DB"
+              startId="Package\DFT_Nettoyage\Source OLE DB.Outputs[Sortie de source OLE DB]" />
+            <path
+              refId="Package\DFT_Nettoyage.Paths[Valide]"
+              endId="Package\DFT_Nettoyage\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+              name="Valide"
+              startId="Package\DFT_Nettoyage\Fractionnement conditionnel.Outputs[Valide]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Tâche d'exécution de requêtes SQL"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{ED4F447E-5687-421E-A5F7-41EB22C2A7A4}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Tâche d'exécution de requêtes SQL"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{1EA1CA52-E188-49C4-BD44-1AEDAFF4322C}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE stg.Refroidissement_Brut;&#xA;TRUNCATE TABLE stg.Refroidissement_Propre;&#xA;INSERT INTO etl.Journal_Execution (Nom_Traitement) VALUES (N'Refroidissement');" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Tâche d'exécution de requêtes SQL 1"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{E5D9063B-992C-4342-B12A-B93398F2146F}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Tâche d'exécution de requêtes SQL 1"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{1EA1CA52-E188-49C4-BD44-1AEDAFF4322C}"
+          SQLTask:SqlStatementSource="UPDATE etl.Journal_Execution&#xA;SET Date_Fin = SYSDATETIME(),&#xA;    Lignes_Extraites = (SELECT COUNT(*) FROM stg.Refroidissement_Brut),&#xA;    Lignes_Chargees  = (SELECT COUNT(*) FROM stg.Refroidissement_Propre),&#xA;    Lignes_Doublons  = (SELECT COUNT(*) FROM stg.V_Refroidissement_Controle&#xA;                        WHERE Decision = 'DOUBLON'),&#xA;    Lignes_Quarantaine = (SELECT COUNT(*) FROM etl.Quarantaine q&#xA;                          WHERE q.ExecutionID = Journal_Execution.ExecutionID),&#xA;    Statut = N'Réussi'&#xA;WHERE ExecutionID = (SELECT MAX(ExecutionID) FROM etl.Journal_Execution);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Tâche de flux de données"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{0605061B-7AFB-4CB6-80A2-7EA5B162CF0E}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Tâche de flux de données">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Tâche de flux de données\Destination OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Destination OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[stg].[Refroidissement_Brut]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Tâche de flux de données\Destination OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{1EA1CA52-E188-49C4-BD44-1AEDAFF4322C}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.DataCenter_Staging]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Ref_Controle]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Ref_Controle"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Ref_Controle]"
+                      lineageId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Ref_Controle]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Code_Salle]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Code_Salle"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Code_Salle]"
+                      lineageId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Code_Salle]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Date_Controle]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Date_Controle"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Date_Controle]"
+                      lineageId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Date_Controle]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Technicien]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Technicien"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Technicien]"
+                      lineageId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Technicien]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Temperature_Ambiante_C]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Temperature_Ambiante_C"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Temperature_Ambiante_C]"
+                      lineageId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Temperature_Ambiante_C]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Humidite_Pct]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Humidite_Pct"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Humidite_Pct]"
+                      lineageId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Humidite_Pct]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Energie_Froid_kWh]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Energie_Froid_kWh"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Energie_Froid_kWh]"
+                      lineageId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Energie_Froid_kWh]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Statut_Controle]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Statut_Controle"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Statut_Controle]"
+                      lineageId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Statut_Controle]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Ref_Controle]"
+                      dataType="wstr"
+                      length="50"
+                      name="Ref_Controle" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Code_Salle]"
+                      dataType="wstr"
+                      length="50"
+                      name="Code_Salle" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Date_Controle]"
+                      dataType="wstr"
+                      length="50"
+                      name="Date_Controle" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Technicien]"
+                      dataType="wstr"
+                      length="100"
+                      name="Technicien" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Temperature_Ambiante_C]"
+                      dataType="wstr"
+                      length="50"
+                      name="Temperature_Ambiante_C" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Humidite_Pct]"
+                      dataType="wstr"
+                      length="50"
+                      name="Humidite_Pct" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Energie_Froid_kWh]"
+                      dataType="wstr"
+                      length="50"
+                      name="Energie_Froid_kWh" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Statut_Controle]"
+                      dataType="wstr"
+                      length="50"
+                      name="Statut_Controle" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Tâche de flux de données\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Tâche de flux de données\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Tâche de flux de données\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Tâche de flux de données\Source du fichier plat"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Source du fichier plat;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Source du fichier plat"
+              localeId="1036"
+              name="Source du fichier plat"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Spécifie si les colonnes dont la longueur est zéro sont traitées comme des valeurs NULL."
+                  name="RetainNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom d'une colonne de sortie contenant le nom du fichier. Si aucun nom n'est spécifié, aucune colonne de sortie contenant le nom du fichier ne sera générée."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Tâche de flux de données\Source du fichier plat.Connections[FlatFileConnection]"
+                  connectionManagerID="{FBA63B91-2103-434D-A729-18341EF15472}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CSV_Refroidissement]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie de source de fichier plat]"
+                  name="Sortie de source de fichier plat">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Ref_Controle]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[Ref_Controle]"
+                      length="100"
+                      lineageId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Ref_Controle]"
+                      name="Ref_Controle"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Code_Salle]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[Code_Salle]"
+                      length="100"
+                      lineageId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Code_Salle]"
+                      name="Code_Salle"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Date_Controle]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[Date_Controle]"
+                      length="100"
+                      lineageId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Date_Controle]"
+                      name="Date_Controle"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Technicien]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[Technicien]"
+                      length="100"
+                      lineageId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Technicien]"
+                      name="Technicien"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Temperature_Ambiante_C]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[Temperature_Ambiante_C]"
+                      length="100"
+                      lineageId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Temperature_Ambiante_C]"
+                      name="Temperature_Ambiante_C"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Humidite_Pct]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[Humidite_Pct]"
+                      length="100"
+                      lineageId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Humidite_Pct]"
+                      name="Humidite_Pct"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Energie_Froid_kWh]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[Energie_Froid_kWh]"
+                      length="100"
+                      lineageId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Energie_Froid_kWh]"
+                      name="Energie_Froid_kWh"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Statut_Controle]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[Statut_Controle]"
+                      length="100"
+                      lineageId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Statut_Controle]"
+                      name="Statut_Controle"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[Ref_Controle]"
+                      dataType="wstr"
+                      length="100"
+                      name="Ref_Controle" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[Code_Salle]"
+                      dataType="wstr"
+                      length="100"
+                      name="Code_Salle" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[Date_Controle]"
+                      dataType="wstr"
+                      length="100"
+                      name="Date_Controle" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[Technicien]"
+                      dataType="wstr"
+                      length="100"
+                      name="Technicien" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[Temperature_Ambiante_C]"
+                      dataType="wstr"
+                      length="100"
+                      name="Temperature_Ambiante_C" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[Humidite_Pct]"
+                      dataType="wstr"
+                      length="100"
+                      name="Humidite_Pct" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[Energie_Froid_kWh]"
+                      dataType="wstr"
+                      length="100"
+                      name="Energie_Froid_kWh" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[Statut_Controle]"
+                      dataType="wstr"
+                      length="100"
+                      name="Statut_Controle" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie d'erreur de source de fichier plat]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source de fichier plat">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie d'erreur de source de fichier plat].Columns[Colonne de sortie d'erreur de source de fichier plat]"
+                      codePage="65001"
+                      dataType="text"
+                      description="Colonne de sortie d'erreur de source de fichier plat"
+                      lineageId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie d'erreur de source de fichier plat].Columns[Colonne de sortie d'erreur de source de fichier plat]"
+                      name="Colonne de sortie d'erreur de source de fichier plat" />
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Tâche de flux de données.Paths[Sortie de source de fichier plat]"
+              endId="Package\Tâche de flux de données\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de source de fichier plat"
+              startId="Package\Tâche de flux de données\Source du fichier plat.Outputs[Sortie de source de fichier plat]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte]"
+      DTS:CreationName=""
+      DTS:DTSID="{ACA06BDE-FB85-4878-BF10-745AE10D34FA}"
+      DTS:From="Package\Tâche d'exécution de requêtes SQL"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte"
+      DTS:To="Package\Tâche de flux de données" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{3C30DDA8-E33E-4D6F-A4EC-5A21F696D8B4}"
+      DTS:From="Package\Tâche de flux de données"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 1"
+      DTS:To="Package\DFT_Nettoyage" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{6CE37E68-5B84-4510-98E0-73BA32FCBDFB}"
+      DTS:From="Package\DFT_Nettoyage"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 2"
+      DTS:To="Package\Tâche d'exécution de requêtes SQL 1" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{FCC12647-9715-4ECC-9C9B-769408B04090}"
+      DTS:From="Package\Tâche d'exécution de requêtes SQL 1"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 3"
+      DTS:To="Package\Charger_Entrepot" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
+<!--Si vous modifiez manuellement cette section et commettez une erreur, vous pouvez la supprimer. -->
+<!--Le package pourra toujours se charger normalement, mais les informations de disposition précédente seront perdues et le concepteur réorganisera automatiquement les éléments sur l'aire de conception.-->
+<Objects
+  Version="8">
+  <!--Chaque nœud ci-dessous contiendra des propriétés qui n'affectent pas le comportement d'exécution.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="199.5,42"
+          Id="Package\Tâche de flux de données"
+          TopLeft="166.055555555556,29.5740739544969" />
+        <NodeLayout
+          Size="246,42"
+          Id="Package\Tâche d'exécution de requêtes SQL"
+          TopLeft="359.777777777778,194.789350884323" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte]"
+          TopLeft="482.777777777778,194.789350884323">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-185.055555555556,-123.215276929826"
+              Start="0,0"
+              End="-185.055555555556,-115.715276929826">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-69.3409679189465" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,-69.3409679189465"
+                    Point2="0,-73.3409679189465"
+                    Point3="-4,-73.3409679189465" />
+                  <mssgle:LineSegment
+                    End="-181.055555555556,-73.3409679189465" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-181.055555555556,-73.3409679189465"
+                    Point2="-185.055555555556,-73.3409679189465"
+                    Point3="-185.055555555556,-77.3409679189465" />
+                  <mssgle:LineSegment
+                    End="-185.055555555556,-115.715276929826" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="153,42"
+          Id="Package\DFT_Nettoyage"
+          TopLeft="17.0833333333334,187.552082401752" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 1]"
+          TopLeft="233.888888888889,71.5740739544969">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-140.305555555555,115.978008447255"
+              Start="0,0"
+              End="-140.305555555555,108.478008447255">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,42.9448527479193" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,42.9448527479193"
+                    Point2="0,46.9448527479193"
+                    Point3="-4,46.9448527479193" />
+                  <mssgle:LineSegment
+                    End="-136.305555555555,46.9448527479193" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-136.305555555555,46.9448527479193"
+                    Point2="-140.305555555555,46.9448527479193"
+                    Point3="-140.305555555555,50.9448527479193" />
+                  <mssgle:LineSegment
+                    End="-140.305555555555,108.478008447255" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="254.5,42"
+          Id="Package\Tâche d'exécution de requêtes SQL 1"
+          TopLeft="28.4722222222222,268.877313479287" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 2]"
+          TopLeft="93.5833333333334,229.552082401752">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="62.1388888888889,39.3252310775347"
+              Start="0,0"
+              End="62.1388888888889,31.8252310775347">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,15.6626155387674" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,15.6626155387674"
+                    Point2="0,19.6626155387674"
+                    Point3="4,19.6626155387674" />
+                  <mssgle:LineSegment
+                    End="58.1388888888889,19.6626155387674" />
+                  <mssgle:CubicBezierSegment
+                    Point1="58.1388888888889,19.6626155387674"
+                    Point2="62.1388888888889,19.6626155387674"
+                    Point3="62.1388888888889,23.6626155387674" />
+                  <mssgle:LineSegment
+                    End="62.1388888888889,31.8252310775347" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="162.5,42"
+          Id="Package\Charger_Entrepot"
+          TopLeft="281.666666666667,388.124999170433" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 3]"
+          TopLeft="155.722222222222,310.877313479287">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="253.194444444444,77.2476856911463"
+              Start="0,0"
+              End="253.194444444444,69.7476856911463">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,34.6238428455731" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,34.6238428455731"
+                    Point2="0,38.6238428455731"
+                    Point3="4,38.6238428455731" />
+                  <mssgle:LineSegment
+                    End="249.194444444444,38.6238428455731" />
+                  <mssgle:CubicBezierSegment
+                    Point1="249.194444444444,38.6238428455731"
+                    Point2="253.194444444444,38.6238428455731"
+                    Point3="253.194444444444,42.6238428455731" />
+                  <mssgle:LineSegment
+                    End="253.194444444444,69.7476856911463" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Tâche de flux de données">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="177.5,42"
+          Id="Package\Tâche de flux de données\Source du fichier plat"
+          TopLeft="17,57" />
+        <NodeLayout
+          Size="173,42"
+          Id="Package\Tâche de flux de données\Destination OLE DB"
+          TopLeft="151,262" />
+        <EdgeLayout
+          Id="Package\Tâche de flux de données.Paths[Sortie de source de fichier plat]"
+          TopLeft="105.75,99">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="131.75,163"
+              Start="0,0"
+              End="131.75,155.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,77.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,77.5"
+                    Point2="0,81.5"
+                    Point3="4,81.5" />
+                  <mssgle:LineSegment
+                    End="127.75,81.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="127.75,81.5"
+                    Point2="131.75,81.5"
+                    Point3="131.75,85.5" />
+                  <mssgle:LineSegment
+                    End="131.75,155.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Tâche de flux de données\Destination OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\DFT_Nettoyage">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="153.5,42"
+          Id="Package\DFT_Nettoyage\Source OLE DB"
+          TopLeft="280.466666666667,26.3333333333333" />
+        <NodeLayout
+          Size="211,42"
+          Id="Package\DFT_Nettoyage\Fractionnement conditionnel"
+          TopLeft="219.466666666667,107.6" />
+        <EdgeLayout
+          Id="Package\DFT_Nettoyage.Paths[Sortie de source OLE DB]"
+          TopLeft="357.216666666667,68.3333333333333">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-32.25,39.2666666666667"
+              Start="0,0"
+              End="-32.25,31.7666666666667">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,15.6333333333333" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,15.6333333333333"
+                    Point2="0,19.6333333333333"
+                    Point3="-4,19.6333333333333" />
+                  <mssgle:LineSegment
+                    End="-28.25,19.6333333333333" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-28.25,19.6333333333333"
+                    Point2="-32.25,19.6333333333333"
+                    Point3="-32.25,23.6333333333333" />
+                  <mssgle:LineSegment
+                    End="-32.25,31.7666666666667" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="173,42"
+          Id="Package\DFT_Nettoyage\Destination OLE DB"
+          TopLeft="2.8421709430404E-14,215.066666666667" />
+        <EdgeLayout
+          Id="Package\DFT_Nettoyage.Paths[Valide]"
+          TopLeft="324.966666666667,149.6">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-238.466666666667,65.4666666666667"
+              Start="0,0"
+              End="-238.466666666667,57.9666666666667">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,28.7333333333334" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,28.7333333333334"
+                    Point2="0,32.7333333333334"
+                    Point3="-4,32.7333333333334" />
+                  <mssgle:LineSegment
+                    End="-234.466666666667,32.7333333333334" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-234.466666666667,32.7333333333334"
+                    Point2="-238.466666666667,32.7333333333334"
+                    Point3="-238.466666666667,36.7333333333334" />
+                  <mssgle:LineSegment
+                    End="-238.466666666667,57.9666666666667" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-133.417864583333,37.7333333333334,28.3690625,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="181.5,42"
+          Id="Package\DFT_Nettoyage\Destination OLE DB 1"
+          TopLeft="452,227.333333333333" />
+        <EdgeLayout
+          Id="Package\DFT_Nettoyage.Paths[Quarantaine]"
+          TopLeft="358.8,149.6">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="183.95,77.7333333333333"
+              Start="0,0"
+              End="183.95,70.2333333333333">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27.4443399184697" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,27.4443399184697"
+                    Point2="0,31.4443399184697"
+                    Point3="4,31.4443399184697" />
+                  <mssgle:LineSegment
+                    End="179.95,31.4443399184697" />
+                  <mssgle:CubicBezierSegment
+                    Point1="179.95,31.4443399184697"
+                    Point2="183.95,31.4443399184697"
+                    Point3="183.95,35.4443399184698" />
+                  <mssgle:LineSegment
+                    End="183.95,70.2333333333333" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="64.2361328125,36.4443399184698,55.477734375,11.3359375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Nettoyage\Source OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Nettoyage\Destination OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Nettoyage\Destination OLE DB 1">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

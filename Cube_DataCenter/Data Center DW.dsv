@@ -1,0 +1,216 @@
+﻿<DataSourceView xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="261bb316-b059-4066-bb2a-84a69ef4fa21" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>Data Center DW</ID>
+  <Name>Data Center DW</Name>
+  <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+  <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+  <Annotations>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowFriendlyNames</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:CurrentLayout</Name>
+      <Value>_ALL_TABLES_</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:SchemaRestriction</Name>
+      <Value></Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:RetrieveRelationships</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:Layouts</Name>
+      <Value>
+        <Layouts xmlns="">
+          <Diagram>
+            <Name>_ALL_TABLES_</Name>
+            <DiagramLayout />
+            <ShowRelationshipNames>False</ShowRelationshipNames>
+            <UseDiagramDefaultLayout>True</UseDiagramDefaultLayout>
+            <DiagramViewPortLeft>0</DiagramViewPortLeft>
+            <DiagramViewPortTop>0</DiagramViewPortTop>
+            <DiagramBoundingLeft>0</DiagramBoundingLeft>
+            <DiagramBoundingTop>0</DiagramBoundingTop>
+            <DiagramZoom>100</DiagramZoom>
+          </Diagram>
+        </Layouts>
+      </Value>
+    </Annotation>
+  </Annotations>
+  <DataSourceID>Data Center DW</DataSourceID>
+  <Schema>
+    <xs:schema id="Data_x0020_Center_x0020_DW" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop">
+      <xs:element name="Data_x0020_Center_x0020_DW" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:design-time-name="0d62ba49-aa71-4001-bbd0-b8ad09e80916">
+        <xs:complexType>
+          <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:element name="dbo_Dim_Date" msprop:DbTableName="Dim_Date" msprop:FriendlyName="Dim_Date" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:design-time-name="d645b8ae-00c5-417b-abab-c0f31cf4e314">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="DateKey" msprop:FriendlyName="DateKey" msprop:DbColumnName="DateKey" msprop:design-time-name="4e9b5cfa-58ee-420e-b7c7-21bb8027442e" type="xs:int" />
+                  <xs:element name="Date_Jour" msprop:FriendlyName="Date_Jour" msprop:DbColumnName="Date_Jour" msprop:design-time-name="ca9e3d1f-b8dc-44f7-bec0-e4dbc66af835" type="xs:dateTime" />
+                  <xs:element name="Jour" msprop:FriendlyName="Jour" msprop:DbColumnName="Jour" msprop:design-time-name="0549ba84-7e59-42da-9f48-f3afe21f5644" type="xs:unsignedByte" />
+                  <xs:element name="Mois" msprop:FriendlyName="Mois" msprop:DbColumnName="Mois" msprop:design-time-name="1d2e883d-28c7-4a71-ad22-81b8932f1f10" type="xs:unsignedByte" />
+                  <xs:element name="Nom_Mois" msprop:FriendlyName="Nom_Mois" msprop:DbColumnName="Nom_Mois" msprop:design-time-name="7a5bc98e-7cd1-499f-a55f-8069ea35d903">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="10" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="Trimestre" msprop:FriendlyName="Trimestre" msprop:DbColumnName="Trimestre" msprop:design-time-name="b4508224-8f74-48f1-9e2e-c8cf5191e7f1" type="xs:unsignedByte" />
+                  <xs:element name="Annee" msprop:FriendlyName="Annee" msprop:DbColumnName="Annee" msprop:design-time-name="a067a45e-7449-434f-8a80-2df9c838b691" type="xs:short" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Dim_Salle" msprop:DbTableName="Dim_Salle" msprop:FriendlyName="Dim_Salle" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:design-time-name="d511a45a-122d-48b6-8c9c-6c3695f9220e">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="SalleKey" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:FriendlyName="SalleKey" msprop:DbColumnName="SalleKey" msprop:design-time-name="fdfdd059-f663-45ad-90c3-8073958a51dd" type="xs:int" />
+                  <xs:element name="Code_Salle" msprop:FriendlyName="Code_Salle" msprop:DbColumnName="Code_Salle" msprop:design-time-name="8f25812e-b5ea-4fc0-b57d-aa9eacee224a">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="7" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="Nom_Salle" msprop:FriendlyName="Nom_Salle" msprop:DbColumnName="Nom_Salle" msprop:design-time-name="2688cfd4-0e3e-43d2-b858-b1b9da84d0c4">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="Site" msprop:FriendlyName="Site" msprop:DbColumnName="Site" msprop:design-time-name="fd637072-35c7-4789-aa0a-41c93d8306f8">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Dim_Serveur" msprop:DbTableName="Dim_Serveur" msprop:FriendlyName="Dim_Serveur" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:design-time-name="cfaba07f-d4a5-45d5-8364-4b3684585726">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="ServeurKey" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:FriendlyName="ServeurKey" msprop:DbColumnName="ServeurKey" msprop:design-time-name="ee403513-11b0-481c-88f3-43e9edb7faf0" type="xs:int" />
+                  <xs:element name="Code_Serveur" msprop:FriendlyName="Code_Serveur" msprop:DbColumnName="Code_Serveur" msprop:design-time-name="b22c56d1-781e-43c6-9b12-aecaa4e06297">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="10" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="Code_Baie" msprop:FriendlyName="Code_Baie" msprop:DbColumnName="Code_Baie" msprop:design-time-name="14e9bc98-3ca9-4fe0-bdc9-4325695a49d3">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="10" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="Seuil_Temp_C" msprop:FriendlyName="Seuil_Temp_C" msprop:DbColumnName="Seuil_Temp_C" msprop:design-time-name="67c8dd98-4f04-46b7-ad7b-d99230f53a5a" type="xs:decimal" />
+                  <xs:element name="Seuil_CPU" msprop:FriendlyName="Seuil_CPU" msprop:DbColumnName="Seuil_CPU" msprop:design-time-name="b1190513-2bb6-4662-9915-d7252eb9ad89" type="xs:decimal" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Fait_Refroidissement" msprop:DbTableName="Fait_Refroidissement" msprop:FriendlyName="Fait_Refroidissement" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:design-time-name="fbee1def-e258-431a-a825-5a802b258c84">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="DateKey" msprop:FriendlyName="DateKey" msprop:DbColumnName="DateKey" msprop:design-time-name="ab457554-deae-46bb-899c-59b76af41beb" type="xs:int" />
+                  <xs:element name="SalleKey" msprop:FriendlyName="SalleKey" msprop:DbColumnName="SalleKey" msprop:design-time-name="222f4db5-bc78-4932-a6bb-ed18bd88dc76" type="xs:int" />
+                  <xs:element name="Ref_Controle" msprop:FriendlyName="Ref_Controle" msprop:DbColumnName="Ref_Controle" msprop:design-time-name="2e4fa8d1-eef0-4700-924c-c36b38f96213">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="10" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="Technicien" msprop:FriendlyName="Technicien" msprop:DbColumnName="Technicien" msprop:design-time-name="bc104a5e-7a96-4049-bd16-6353373ad806" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="100" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="Temperature_Ambiante_C" msprop:FriendlyName="Temperature_Ambiante_C" msprop:DbColumnName="Temperature_Ambiante_C" msprop:design-time-name="bff9a6b2-2205-4628-a772-16a314102a3b" type="xs:decimal" minOccurs="0" />
+                  <xs:element name="Humidite_Pct" msprop:FriendlyName="Humidite_Pct" msprop:DbColumnName="Humidite_Pct" msprop:design-time-name="bd13cf2e-d9ae-44e2-a947-19edc257ecdd" type="xs:decimal" minOccurs="0" />
+                  <xs:element name="Energie_Froid_kWh" msprop:FriendlyName="Energie_Froid_kWh" msprop:DbColumnName="Energie_Froid_kWh" msprop:design-time-name="0d3e5daa-0fc3-453f-93a1-8360e0196eea" type="xs:decimal" minOccurs="0" />
+                  <xs:element name="Signalement" msprop:FriendlyName="Signalement" msprop:DbColumnName="Signalement" msprop:design-time-name="04e6ff42-b4cf-4529-a44f-427196ed1174" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="200" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Fait_Releve" msprop:DbTableName="Fait_Releve" msprop:FriendlyName="Fait_Releve" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:design-time-name="35b1a173-4aa3-4172-aeb0-db9683031320">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="DateKey" msprop:FriendlyName="DateKey" msprop:DbColumnName="DateKey" msprop:design-time-name="a886d5ee-908f-4e38-b209-7cf7f746d346" type="xs:int" />
+                  <xs:element name="Heure" msprop:FriendlyName="Heure" msprop:DbColumnName="Heure" msprop:design-time-name="84f54fb4-e0c0-4d5c-97d9-c3df47514451" type="xs:unsignedByte" />
+                  <xs:element name="SalleKey" msprop:FriendlyName="SalleKey" msprop:DbColumnName="SalleKey" msprop:design-time-name="3b0e7fc7-5667-4679-9946-d69c582970a3" type="xs:int" />
+                  <xs:element name="ServeurKey" msprop:FriendlyName="ServeurKey" msprop:DbColumnName="ServeurKey" msprop:design-time-name="479effc2-dc11-40ad-bb8a-4a27c2c54e55" type="xs:int" />
+                  <xs:element name="Charge_CPU" msprop:FriendlyName="Charge_CPU" msprop:DbColumnName="Charge_CPU" msprop:design-time-name="bda9f2f9-a475-441e-910b-c72ab8f9936c" type="xs:decimal" />
+                  <xs:element name="Temperature_C" msprop:FriendlyName="Temperature_C" msprop:DbColumnName="Temperature_C" msprop:design-time-name="8af433cf-c06d-4c00-95bf-5f2f3d721b4a" type="xs:decimal" />
+                  <xs:element name="Puissance_kW" msprop:FriendlyName="Puissance_kW" msprop:DbColumnName="Puissance_kW" msprop:design-time-name="68030563-9970-413e-9c2a-608be3817bd3" type="xs:decimal" />
+                  <xs:element name="Energie_kWh" msprop:FriendlyName="Energie_kWh" msprop:DbColumnName="Energie_kWh" msprop:design-time-name="408a6031-9713-4814-95d2-24ba546a0eba" type="xs:decimal" />
+                  <xs:element name="Alerte_Temp" msprop:FriendlyName="Alerte_Temp" msprop:DbColumnName="Alerte_Temp" msprop:design-time-name="332a4df9-937b-4eef-b4e2-66c9f426c8f1" type="xs:boolean" />
+                  <xs:element name="Alerte_CPU" msprop:FriendlyName="Alerte_CPU" msprop:DbColumnName="Alerte_CPU" msprop:design-time-name="7adb9a2f-ed25-476a-beee-3968c74031c4" type="xs:boolean" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:choice>
+        </xs:complexType>
+        <xs:unique name="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Dim_Date" />
+          <xs:field xpath="DateKey" />
+        </xs:unique>
+        <xs:unique name="dbo_Dim_Salle_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Dim_Salle" />
+          <xs:field xpath="SalleKey" />
+        </xs:unique>
+        <xs:unique name="dbo_Dim_Serveur_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Dim_Serveur" />
+          <xs:field xpath="ServeurKey" />
+        </xs:unique>
+        <xs:unique name="dbo_Fait_Refroidissement_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Fait_Refroidissement" />
+          <xs:field xpath="DateKey" />
+          <xs:field xpath="SalleKey" />
+          <xs:field xpath="Ref_Controle" />
+        </xs:unique>
+        <xs:unique name="dbo_Fait_Releve_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Fait_Releve" />
+          <xs:field xpath="DateKey" />
+          <xs:field xpath="Heure" />
+          <xs:field xpath="ServeurKey" />
+        </xs:unique>
+        <xs:keyref name="FK__Fait_Rele__Salle__5441852A" refer="dbo_Dim_Salle_Constraint1">
+          <xs:selector xpath=".//dbo_Fait_Releve" />
+          <xs:field xpath="SalleKey" />
+        </xs:keyref>
+        <xs:keyref name="FK__Fait_Rele__DateK__534D60F1" refer="Constraint1">
+          <xs:selector xpath=".//dbo_Fait_Releve" />
+          <xs:field xpath="DateKey" />
+        </xs:keyref>
+        <xs:keyref name="FK__Fait_Rele__Serve__5535A963" refer="dbo_Dim_Serveur_Constraint1">
+          <xs:selector xpath=".//dbo_Fait_Releve" />
+          <xs:field xpath="ServeurKey" />
+        </xs:keyref>
+        <xs:keyref name="FK__Fait_Refr__DateK__5812160E" refer="Constraint1">
+          <xs:selector xpath=".//dbo_Fait_Refroidissement" />
+          <xs:field xpath="DateKey" />
+        </xs:keyref>
+        <xs:keyref name="FK__Fait_Refr__Salle__59063A47" refer="dbo_Dim_Salle_Constraint1">
+          <xs:selector xpath=".//dbo_Fait_Refroidissement" />
+          <xs:field xpath="SalleKey" />
+        </xs:keyref>
+      </xs:element>
+    </xs:schema>
+    <Data_x0020_Center_x0020_DW xmlns="" />
+  </Schema>
+</DataSourceView>
